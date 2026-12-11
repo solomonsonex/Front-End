@@ -1,0 +1,24 @@
+FONTS FOR THE FESCODE BUILD
+
+There are three fonts in this folder. All three are free (Google Fonts, Open Font License).
+
+  SpaceGrotesk-Variable.ttf   Headings, logo, buttons, numbers
+  Inter-Variable.ttf          All body text, menu links, form fields
+  JetBrainsMono-Variable.ttf  The code window on the Home page
+
+Each file has every weight built in (thin to bold), so you only need one file per font.
+
+1) To see them in design apps on your laptop:
+   Right-click each .ttf file and choose "Install".
+
+2) To use them on your website, pick ONE of these:
+
+   Option A (easiest, needs internet): go to fonts.google.com, search each font name,
+   select the weights listed in the spec, and paste the link they give you into the
+   <head> of every page.
+
+   Option B (works offline): copy this fonts folder into your project's assets folder
+   and load the files in your CSS with @font-face. Look up "CSS @font-face" on MDN
+   if you haven't used it before.
+
+The licences folder has the free-use licence for each font. Keep it with the fonts.
