@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+
+<body>
+    <h1></h1>
+    <p id="demo"></p>
+    <p id="demo1"></p>
+    <div class="demo"></div>
+
+    Hello world
+
+    <!--   -->
+    <h1 class="bg-primary p-3 ">
+        <span id="init"></span>
+        <span class="status"></span>
+    </h1>
+    <h1 id="username"></h1>
+
+    <!--  -->
+    <h1 class="demo1"> 432424 </h1>
+    <ol class="list1"></ol>
+</body>
+<script>
+    // output 
+    console.log("Hello world")
+    // alert("Hello  world")
+    document.writeln("Hello world")
+
+    // DOM - Document Object model 
+    document.querySelector('h1').innerHTML = "Hello World"
+    document.querySelector('#demo').innerHTML = "This is id query selector "
+    document.querySelector('.demo').innerHTML = "This is Class query selector "
+
+    document.getElementById('demo1').innerHTML = 'This is byId selector'
+
+
+
+    user = "Jane Doe"
+
+    document.getElementById('init').innerHTML = getInitials(user)
+    document.getElementById('username').innerHTML = user
+
+
+    //  JS HTML 
+    content = "<b>Hello</b>"
+    document.writeln(content)
+
+    document.getElementById('init').innerHTML = `<span class='badge bg-warning'> ${getInitials(user)} </span>`
+
+    status = 'active'
+
+    text = status == 'active' ? `<span class='text-light'> bluetick </span>` : `<span class='text-danger'>Unverified </span>`
+
+    document.querySelector('.status').innerHTML = text
+
+
+    //  JS CSS
+
+    myelt = document.querySelector('.demo1')
+    myelt.innerHTML = 'Solomon'
+    myelt.className = " bg-warning demo1"
+    myelt.style.color = '#fff'
+    myelt.style.padding = '12px'
+    myelt.style.width = '400px'
+
+
+
+    person = {}
+
+
+
+    colors = ['red', 'blue', 'orange', 'blue']
+    colors.forEach(c => {
+            document.querySelector('.list1').innerHTML = (`<li> ${c} </li>`)
+    });
+
+
+
+
+        function getInitials(fullName) {
+            let names = fullName.split(" ");
+
+            let initails = names.map(name => name[0].toUpperCase());
+
+            return initails.join(" ");
+
+        }
+
+</script>
+
+</html>
