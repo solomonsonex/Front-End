@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .border {
+            padding: 12px
+        }
+
+        .border-1 {
+            border: 2px solid blue
+        }
+    </style>
+</head>
+
+<body>
+    <input type="text" class="m-3" id="full_name">
+    <input type="text" class="m-3" id="email">
+    <input type="text" class="m-3" id="phone_number">
+    <input type="text" class="m-3" id="address ">
+    <input type="text" class="m-3" id="school_name">
+    <input type="text" class="m-3" id="school_phone">
+
+    <img src="" alt="">
+    <div></div>
+    <span></span>
+</body>
+<script>
+    // DOM - Document Object Model 
+    h1 = document.createElement('h1') // {}
+    h1.innerHTML = 'Solomon'
+    h1.style.background = 'red'
+    document.querySelector('body').appendChild(h1)
+
+    input = document.querySelector('input');
+    input.value = 'Solomon'
+    input.placeholder = 'Full name'
+    input.id = 'fullName'
+    input.className = 'border'
+    input.className = 'border-1'
+
+    input.classList.add('border')
+    //    input.classList.remove('border-1') // remove the blue border 
+
+    all_inputs = document.querySelectorAll('input')
+    for (x of  all_inputs) {
+        x.classList.add('border', 'border-1')
+        id = x.id.replace('_', " ")
+        x.placeholder = id[0].toUpperCase() + id.slice(1) +"cannot be empty "
+    }
+
+
+
+
+
+
+</script>
+
+</html>

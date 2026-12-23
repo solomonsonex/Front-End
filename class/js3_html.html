@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .test1{
+            background: orange;
+            width:100px;
+            height: 100px;
+            margin:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="test1"></div>
+    <button onclick="my_click()"> click 1</button>
+    <br>
+    <br>
+    <!--  -->
+    <input type="text" id="demo1" onkeyup="getValue()">
+    <div class="demo1"></div>
+    <button ondblclick="getValue()"> click </button>
+
+    <!--  -->
+    <br>
+    <select name="" id="states" onchange="load_lga(this.value)">
+        <option value=""> SELECT </option>
+    </select>
+
+    <select name="" id="lga" onchange="printstate(this.value)">
+        <option value=""> LGA </option>
+    </select>
+</body>
+<script>
+    function getValue() {
+        let value = document.querySelector('#demo1').value
+        document.querySelector('.demo1').innerHTML = value
+    }
+    // getValue()
+    states = [
+        { "state": "Abia", "lgas": ["Aba North", "Aba South", "Arochukwu", "Bende", "Ikwuano", "Isiala Ngwa North", "Isiala Ngwa South", "Isuikwuato", "Obi Ngwa", "Ohafia", "Osisioma", "Ugwunagbo", "Ukwa East", "Ukwa West", "Umuahia North", "Umuahia South", "Umu Nneochi"] },
+
+        { "state": "Adamawa", "lgas": ["Demsa", "Fufore", "Ganye", "Girei", "Gombi", "Guyuk", "Hong", "Jada", "Lamurde", "Madagali", "Maiha", "Mayo Belwa", "Michika", "Mubi North", "Mubi South", "Numan", "Shelleng", "Song", "Toungo", "Yola North", "Yola South"] },
+
+        { "state": "Akwa Ibom", "lgas": ["Abak", "Eastern Obolo", "Eket", "Esit Eket", "Essien Udim", "Etim Ekpo", "Etinan", "Ibeno", "Ibesikpo Asutan", "Ibiono-Ibom", "Ika", "Ikono", "Ikot Abasi", "Ikot Ekpene", "Ini", "Itu", "Mbo", "Mkpat-Enin", "Nsit-Atai", "Nsit-Ibom", "Nsit-Ubium", "Obot Akara", "Okobo", "Onna", "Oron", "Oruk Anam", "Udung-Uko", "Ukanafun", "Uruan", "Urue-Offong/Oruko", "Uyo"] },
+
+        { "state": "Anambra", "lgas": ["Aguata", "Anambra East", "Anambra West", "Anaocha", "Awka North", "Awka South", "Ayamelum", "Dunukofia", "Ekwusigo", "Idemili North", "Idemili South", "Ihiala", "Njikoka", "Nnewi North", "Nnewi South", "Ogbaru", "Onitsha North", "Onitsha South", "Orumba North", "Orumba South", "Oyi"] },
+
+        { "state": "Bauchi", "lgas": ["Alkaleri", "Bauchi", "Bogoro", "Damban", "Darazo", "Dass", "Gamawa", "Ganjuwa", "Giade", "Itas/Gadau", "Jama'are", "Katagum", "Kirfi", "Misau", "Ningi", "Shira", "Tafawa Balewa", "Toro", "Warji", "Zaki"] },
+
+        { "state": "Bayelsa", "lgas": ["Brass", "Ekeremor", "Kolokuma/Opokuma", "Nembe", "Ogbia", "Sagbama", "Southern Ijaw", "Yenagoa"] },
+
+        { "state": "Benue", "lgas": ["Ado", "Agatu", "Apa", "Buruku", "Gboko", "Guma", "Gwer East", "Gwer West", "Katsina-Ala", "Konshisha", "Kwande", "Logo", "Makurdi", "Obi", "Ogbadibo", "Ohimini", "Oju", "Okpokwu", "Oturkpo", "Tarka", "Ukum", "Ushongo", "Vandeikya"] },
+
+        { "state": "Borno", "lgas": ["Abadam", "Askira/Uba", "Bama", "Bayo", "Biu", "Chibok", "Damboa", "Dikwa", "Gubio", "Guzamala", "Gwoza", "Hawul", "Jere", "Kaga", "Kala/Balge", "Konduga", "Kukawa", "Kwaya Kusar", "Mafa", "Magumeri", "Maiduguri", "Marte", "Mobbar", "Monguno", "Ngala", "Nganzai", "Shani"] },
+
+        { "state": "Cross River", "lgas": ["Abi", "Akamkpa", "Akpabuyo", "Bakassi", "Bekwarra", "Biase", "Boki", "Calabar Municipal", "Calabar South", "Etung", "Ikom", "Obanliku", "Obubra", "Obudu", "Odukpani", "Ogoja", "Yakuur", "Yala"] },
+
+        { "state": "Delta", "lgas": ["Aniocha North", "Aniocha South", "Bomadi", "Burutu", "Ethiope East", "Ethiope West", "Ika North East", "Ika South", "Isoko North", "Isoko South", "Ndokwa East", "Ndokwa West", "Okpe", "Oshimili North", "Oshimili South", "Patani", "Sapele", "Udu", "Ughelli North", "Ughelli South", "Ukwuani", "Uvwie", "Warri North", "Warri South", "Warri South West"] }
+    ];
+    let li = '<option value=""> SELECT </option>'
+    states.forEach(s => {
+        li += `  <option value="${s.state}"> ${s.state}</option>`
+    });
+
+    document.querySelector('#states').innerHTML = li
+
+    function load_lga(state) {
+        let li = '<option value=""> SELECT </option>'
+        for (i = 0; i < states.length; i++) {
+            if (state == states[i].state) {
+                let s = states[i]
+                s.lgas.forEach(l => {
+                    li += `  <option value="${l}"> ${l}</option>`
+                });
+                document.querySelector('#lga').innerHTML = li
+                break
+            }
+        }
+    }
+
+
+    function my_click(){
+        document.querySelector('.test1').style.background = 'blue';
+        document.querySelector('.test1').style.transform = 'scale(0.3)';
+    }
+
+</script>
+
+</html>
